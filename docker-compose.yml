@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: learnenglish
+      POSTGRES_USER: learnenglish
+      POSTGRES_PASSWORD: learnenglish
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U learnenglish"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # D3: learner identity is supplied by Keycloak, not a first-party account BC
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8081:8080"
+
+  # D4: the app and Keycloak are built and run via this single compose file
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/learnenglish
+      SPRING_DATASOURCE_USERNAME: learnenglish
+      SPRING_DATASOURCE_PASSWORD: learnenglish
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres-data:

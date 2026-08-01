@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: learn-english
+  datasource:
+    url: jdbc:postgresql://localhost:5432/learnenglish
+    username: learnenglish
+    password: learnenglish
