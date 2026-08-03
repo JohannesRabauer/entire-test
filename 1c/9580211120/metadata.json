@@ -1,0 +1,31 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "1c9580211120",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 4,
+  "files_touched": [
+    "pom.xml",
+    "src/main/java/dev/rabauer/learnenglish/drill/boundary/Drill.java",
+    "src/main/java/dev/rabauer/learnenglish/drill/boundary/DrillView.java",
+    "src/main/java/dev/rabauer/learnenglish/drill/control/Session.java",
+    "src/main/java/dev/rabauer/learnenglish/drill/entity/FlashcardItem.java",
+    "src/test/java/dev/rabauer/learnenglish/drill/DrillTest.java"
+  ],
+  "sessions": [
+    {
+      "metadata": "/1c/9580211120/0/metadata.json",
+      "transcript": "/1c/9580211120/0/full.jsonl",
+      "compact_transcript": "/1c/9580211120/0/transcript.jsonl",
+      "content_hash": "/1c/9580211120/0/content_hash.txt",
+      "prompt": "/1c/9580211120/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 576,
+    "cache_creation_tokens": 1300664,
+    "cache_read_tokens": 76746413,
+    "output_tokens": 193903,
+    "api_call_count": 289
+  }
+}

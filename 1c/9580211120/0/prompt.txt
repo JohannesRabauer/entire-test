@@ -1,0 +1,23 @@
+check again if entire works for this repo now. you can use the "entire" command
+
+---
+
+how to go on with sbce for the project?
+
+---
+
+/sbce apply drill
+
+---
+
+<task-notification>
+<task-id>bqx5ai7y5</task-id>
+<tool-use-id>toolu_01Woa1ScRXMoe8KW3EQXjMS1</tool-use-id>
+<output-file>C:\Users\rabau\AppData\Local\Temp\claude\C--docs-projekte-entire-test\81cc9e70-7800-48c7-8681-1d1f0c9ca264\tasks\bqx5ai7y5.output</output-file>
+<status>completed</status>
+<summary>Background command "Compile and run full test suite including drill BC (pass 1)" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+Check whether the Spring Boot app (background task bz5dtnd4l, log app-run.log) has finished starting up (look for "Started Application" or Tomcat port ready in the log); if still building the frontend, wait longer, otherwise open the Browser tool at http://localhost:8080 and click through the drill flashcard flow.
